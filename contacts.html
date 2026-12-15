@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>GIDDY'CV</title>
+
+    <style>
+        body {
+            background-color: white;
+            font-family: Arial, sans-serif;
+            margin: 30px;
+            color: #333;
+        }
+
+        nav ul {
+            padding-left: 40px;
+        }
+
+        nav li {
+            margin-bottom: 5px;
+        }
+
+        nav a {
+            color: blue;
+        }
+
+        h2 {
+            color: #333;
+        }
+
+        hr {
+            margin-top: 25px;
+            margin-bottom: 25px;
+        }
+
+        .contact-form label {
+            display: block;
+            font-weight: bold;
+            margin-top: 15px;
+            margin-bottom: 8px;
+        }
+
+        .contact-form input[type="text"],
+        .contact-form input[type="email"],
+        .contact-form textarea {
+            width: 85%;
+            padding: 12px;
+            border: 1px solid #ccc;
+            box-sizing: border-box;
+            font-size: 16px;
+        }
+
+        .contact-form textarea {
+            height: 180px;
+            resize: vertical;
+        }
+
+        .checkbox {
+            margin-top: 20px;
+        }
+
+        .checkbox label {
+            display: inline;
+            font-weight: normal;
+        }
+
+        button {
+            background-color: green;
+            color: white;
+            padding: 10px 18px;
+            border: none;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        button:hover {
+            background-color: darkgreen;
+        }
+
+        footer {
+            margin-top: 30px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Contact Details -->
+    <h2><u>CONTACT DETAILS</u></h2>
+
+    <p>
+        Full Name: Gideon Kiprotich<br><br>
+
+        Reg No.: IN17/00098/25<br><br>
+
+        Phone: 0743482322<br><br>
+
+        Location: Kisii<br><br>
+
+        Email:
+        <a href="mailto:kiprotichgideon034@gmail.com">
+            Email me
+        </a>
+    </p>
+
+    <hr>
+    <h2>Send a Message</h2>
+
+    <form class="contact-form"
+          id="contactForm"
+          onsubmit="return validateForm()">
+
+        <label for="name">Enter your Name:</label>
+
+        <input type="text"
+               id="name"
+               name="name"
+               required>
+
+        <label for="email">E-mail address*:</label>
+
+        <input type="email"
+               id="email"
+               name="email"
+               required>
+
+        <label for="subject">Message Subject:</label>
+
+        <input type="text"
+               id="subject"
+               name="subject"
+               required>
+
+        <label for="message">Enter your Message*:</label>
+
+        <textarea id="message"
+                  name="message"
+                  required></textarea>
+
+        <div class="checkbox">
+
+            <input type="checkbox"
+                   id="copy"
+                   name="copy">
+
+            <label for="copy">
+                E-mail a copy of this message to your own address.
+            </label>
+
+        </div>
+
+        <br><br>
+
+        <button type="submit">
+            Send
+        </button>
+
+    </form>
+
+    <script>
+
+        function validateForm() {
+
+            let name = document.getElementById("name").value.trim();
+
+            let email = document.getElementById("email").value.trim();
+
+            let subject = document.getElementById("subject").value.trim();
+
+            let message = document.getElementById("message").value.trim();
+
+            if (
+                name === "" ||
+                email === "" ||
+                subject === "" ||
+                message === ""
+            ) {
+
+                alert("WARNING! Please fill in all required fields.");
+
+                document.getElementById("contactForm").reset();
+
+                return false;
+            }
+
+            alert("Your form has been completed successfully!");
+
+            return true;
+
+        }
+
+    </script>
+
+</body>
+</html>
